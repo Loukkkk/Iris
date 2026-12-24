@@ -1,21 +1,19 @@
-# 👁️ Iris
+# Iris
 
 A lightweight and portable eye protection application for Windows designed to reduce eye strain. It reminds you to look away from your screen at custom intervals, following the 20-20-20 rule or your own routine.
 
-## ✨ Features
+## Features
 
-* **🕐 Fully Configurable:** Customize your work intervals and break durations to perfectly fit your workflow.
-* **🎮 Smart Suppression:** Automatically detects fullscreen games, video players, and windowed media playback to avoid interrupting you mid-session. The break queues up and fires as soon as you're done!
-* **🌿 Flexible Breaks:** Features an animated full-screen overlay with choices to take your eye break immediately or pause the timer entirely.
-* **⚙️ Background Mode:** Runs quietly minimized in your Windows system tray to stay out of your way.
-* **🚀 Startup Friendly:** Optional Windows startup launch, including a silent background-only mode.
-* **📍 True Portability:** Automatically updates the Windows startup registry entry if you move the executable to another folder.
-* **🪶 Ultra Low CPU Usage:** Near-zero resource usage with practically 0% CPU consumption (max 0.1% under stress).
-* **🌐 Language:** Available in English and French. It's is auto-detected from your OS on first launch.
+* **Fully Configurable:** Customize your work intervals and break durations to perfectly fit your workflow.
+* **Smart Suppression:** Automatically detects fullscreen games, video players, and windowed media playback to avoid interrupting you mid-session. The break queues up and fires as soon as you're done!
+* **Flexible Breaks:** Features an animated full-screen overlay with choices to take your eye break immediately or pause the timer entirely.
+* **Background Mode:** Runs quietly minimized in your Windows system tray to stay out of your way.
+* **Startup Friendly:** Optional Windows startup launch, including a silent background-only mode.
+* **True Portability:** Automatically updates the Windows startup registry entry if you move the executable to another folder.
+* **Ultra Low CPU Usage:** Near-zero resource usage with practically 0% CPU consumption (max 0.1% under stress).
+* **Language:** Available in English and French. It's is auto-detected from your OS on first launch.
 
----
-
-## 🗑️ Uninstall
+## Uninstall
 
 Iris does not have an installer — to fully remove it:
 
@@ -32,42 +30,29 @@ Iris does not have an installer — to fully remove it:
 > [!TIP]
 > The easiest way to remove the startup entry is to uncheck **Start with Windows** in Iris settings *before* quitting.
 
----
-
-## 🛠️ Built With
+## Built With
 
 * **Python**
 * **PyQt6**
 * **Pillow**
 * **winrt**
 
----
-
-## 🚀 How to Download and Run
+## How to Download and Run
 
 1. Go to the **Releases** section on the right side of this repository.
 2. Download the latest version (`Iris.exe`).
 3. Launch the file. **No installation required!**
 
----
-
-## ⚠️ Disclaimer
+## Disclaimer
 
 This application was fully coded by Claude (Anthropic AI). Since no other eye protection app on the market currently offers this level of modern quality, smart media suppression, but simplicity and lightness, this AI-generated solution fills the gap.
 
-> [!NOTE]
-> The day a human developer creates a similar open-source application with equivalent or superior quality, this repository will be permanently deleted.
-
----
-
-## 🔒 Security & Permissions
+## Security & Permissions
 
 Since this is AI-generated code, transparency is key:
 
 * **No Administrative Privileges:** This application explicitly runs with standard user permissions (`asInvoker`). It does not require, nor will it ever ask for, Administrator privileges to run or to manage its startup entry.
 * **UAC Safety Indicator:** If the application ever prompts you with a Windows UAC (User Account Control) warning asking for admin rights, close it immediately—that means the binary has been altered or compromised.
-
----
 
 ## Quick Start (Python Script)
 
@@ -82,8 +67,6 @@ pip install -r requirements.txt
 python main.py
 ```
 
----
-
 ## Build Standalone .exe (Optional)
 
 ```bash
@@ -91,8 +74,6 @@ pip install pyinstaller
 build.bat
 # The compiled executable will be located in dist/Iris.exe
 ```
-
----
 
 ## File Structure
 
@@ -117,8 +98,6 @@ iris/
     └── startup.py        # Windows Registry integration for startup handling (HKCU)
 ```
 
----
-
 ## How Smart Media Suppression Works
 
 To avoid interrupting you mid-game or mid-movie, Iris detects fullscreen applications using four distinct native layers (with zero active polling overhead):
@@ -129,8 +108,6 @@ To avoid interrupting you mid-game or mid-movie, Iris detects fullscreen applica
 * **Windows Media Session API (SMTC):** Detects windowed media playback (like Netflix or YouTube running in a browser tab).
 
 If a break is due while suppression is active, the alert queues up silently and fires immediately once you exit the fullscreen application or stop media playback.
-
----
 
 ## Cache & Application Data Locations (Windows)
 

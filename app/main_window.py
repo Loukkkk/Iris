@@ -12,6 +12,7 @@ from PyQt6.QtGui import (
 )
 import io
 
+from app import APP_VERSION
 from app.break_overlay import BreakOverlay
 from app.startup import set_startup, get_startup
 from app.i18n import I18n
@@ -261,6 +262,8 @@ class MainWindow(QMainWindow):
         self._i18n=I18n(settings)
         self._overlay=BreakOverlay()
         self._engine=None
+        self._positioned=False
+        self._win32_first_show_done=False
         self._icon=_app_icon()
         self.setWindowTitle("Iris")
         self.setWindowIcon(self._icon)
@@ -275,6 +278,45 @@ class MainWindow(QMainWindow):
         self._engine=engine; engine.tick.connect(self._on_tick)
 
     def t(self, key): return self._i18n.t(key)
+
+    def show_window(self):
+        self.adjustSize()
+
+        try:
+            from PyQt6.QtWidgets import QApplication
+            screen = self.screen() or QApplication.primaryScreen()
+            if screen:
+                geo = screen.availableGeometry()
+                if not self._positioned or not geo.intersects(self.frameGeometry()):
+                    self.move(
+                        geo.center().x() - self.width() // 2,
+                        geo.center().y() - self.height() // 2
+                    )
+                    self._positioned = True
+        except Exception:
+            pass
+
+        if self.isMinimized():
+            self.showNormal()
+        else:
+            self.show()
+
+        self.raise_()
+        self.activateWindow()
+
+        try:
+            import ctypes
+            hwnd = int(self.winId())
+            if not self._win32_first_show_done:
+                self._win32_first_show_done = True
+                # Override parent STARTUPINFO SW_HIDE on the first explicit show (Win32 ignores
+                # nCmdShow on the very first ShowWindow call when STARTF_USESHOWWINDOW is set).
+                ctypes.windll.user32.ShowWindow(hwnd, 5)  # SW_SHOW
+            elif ctypes.windll.user32.IsIconic(hwnd):
+                ctypes.windll.user32.ShowWindow(hwnd, 9)  # SW_RESTORE
+            ctypes.windll.user32.SetForegroundWindow(hwnd)
+        except Exception:
+            pass
 
     def _build_ui(self):
         root=QWidget(); root.setObjectName("root")
@@ -376,7 +418,7 @@ class MainWindow(QMainWindow):
         br.addWidget(self._pause_btn); br.addStretch(); br.addWidget(self._break_btn)
         main.addLayout(br)
 
-        self._footer_lbl=lbl(self.t("footer"),8,color="#1A3040")
+        self._footer_lbl=lbl(f"{self.t('footer')}  •  {APP_VERSION}",8,color="#1A3040")
         self._footer_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         main.addWidget(self._footer_lbl)
 
@@ -406,7 +448,7 @@ class MainWindow(QMainWindow):
         self._chk_min.setText(t("opt_startup_min"))
         self._pause_btn.setText(t("btn_pause"))
         self._break_btn.setText(t("btn_break_now"))
-        self._footer_lbl.setText(t("footer"))
+        self._footer_lbl.setText(f"{t('footer')}  •  {APP_VERSION}")
         self._overlay.update_language(self._i18n)
 
     def _on_bg_toggled(self,v):

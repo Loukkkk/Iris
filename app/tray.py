@@ -54,7 +54,7 @@ class SystemTray(QSystemTrayIcon):
         self._build_menu()
 
     def _on_activate(self,reason):
-        if reason==QSystemTrayIcon.ActivationReason.Trigger: 
+        if reason in (QSystemTrayIcon.ActivationReason.Trigger, QSystemTrayIcon.ActivationReason.DoubleClick): 
             self._show_window()
         elif reason==QSystemTrayIcon.ActivationReason.Context:
             # Fix for Windows tray menu focus bug
@@ -68,7 +68,13 @@ class SystemTray(QSystemTrayIcon):
             self._menu.popup(QCursor.pos())
 
     def _show_window(self):
-        self._window.show(); self._window.raise_(); self._window.activateWindow()
+        if hasattr(self._window, 'show_window'):
+            self._window.show_window()
+        else:
+            self._window.showNormal()
+            self._window.show()
+            self._window.raise_()
+            self._window.activateWindow()
 
     def _toggle_pause(self):
         from app.timer_engine import TimerEngine
