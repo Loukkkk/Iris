@@ -75,29 +75,6 @@ build.bat
 # The compiled executable will be located in dist/Iris.exe
 ```
 
-## File Structure
-
-```
-iris/
-├── main.py               # Application entry point
-├── icon_gen.py           # Programmatic icon generator
-├── requirements.txt      # Python dependencies
-├── build.bat             # Automated Windows build script
-├── app.manifest          # Windows execution manifest (asInvoker)
-├── splash.png            # PyInstaller splash screen image
-├── icon.ico              # Cached application icon
-└── app/
-    ├── __init__.py
-    ├── i18n.py           # Internationalization (English & French)
-    ├── settings.py       # JSON configuration persistence (%APPDATA%\Iris\settings.json)
-    ├── detector.py       # Fullscreen/Game/Video detection via native Windows API (ctypes & winrt)
-    ├── timer_engine.py   # Core timer logic running on a low-overhead 1Hz QTimer
-    ├── break_overlay.py  # Animated semi-transparent full-screen break overlay
-    ├── main_window.py    # Main UI featuring the animated progress ring and settings
-    ├── tray.py           # System tray icon and context menu management
-    └── startup.py        # Windows Registry integration for startup handling (HKCU)
-```
-
 ## How Smart Media Suppression Works
 
 To avoid interrupting you mid-game or mid-movie, Iris detects fullscreen applications using four distinct native layers (with zero active polling overhead):
